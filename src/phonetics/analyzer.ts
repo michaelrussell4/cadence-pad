@@ -11,10 +11,10 @@ import { PhoneticLexicon } from './lexicon';
 const WORD_OR_SEP_RE = /([A-Za-z]+(?:['’][A-Za-z]+)*)|([^A-Za-z]+)/g;
 const SECTION_HEADER_RE = /^\s*\[[^\]]+\]\s*$/;
 
-const STOP_WORDS_FOR_INTERNAL = new Set([
+const WEAK_FUNCTION_WORDS = new Set([
   'the', 'a', 'an', 'and', 'or', 'but', 'in', 'on', 'at', 'to', 'of', 'for',
-  'is', 'are', 'was', 'were', 'be', 'it', 'as', 'by', 'with', 'that', 'this',
-  'i', 'you', 'he', 'she', 'we', 'they', 'my', 'your', 'our', 'his', 'her',
+  'is', 'are', 'was', 'were', 'it', 'as', 'with', 'that', 'this',
+  'his', 'her', 'its', 'our', 'your',
 ]);
 
 function rhymeLabelForIndex(idx: number): string {
@@ -194,7 +194,7 @@ export function analyzePoem(
     // Detect alliteration within line (initial letter on >=3 words or >=2 non-stop words)
     const initialBuckets = new Map<string, TokenSpan[]>();
     for (const { token, phon } of wordEntries) {
-      if (!phon.normalized || STOP_WORDS_FOR_INTERNAL.has(phon.normalized)) continue;
+      if (!phon.normalized || WEAK_FUNCTION_WORDS.has(phon.normalized)) continue;
       const first = phon.normalized[0];
       if (!/[a-z]/.test(first)) continue;
       const bucket = initialBuckets.get(first) ?? [];
@@ -321,7 +321,7 @@ export function analyzePoem(
     }
   }
 
-  // 3. Detect Internal Rhymes (same rhymeKey within same line or adjacent line, distinct words)
+  // 3. Detect Internal Rhymes (same rhymeKey within same line, distinct words)
   let internalCounter = 0;
   for (let i = 0; i < lines.length; i++) {
     const entries = allWordTokensByLine[i];
@@ -329,11 +329,7 @@ export function analyzePoem(
 
     const byKey = new Map<string, Array<{ token: TokenSpan; phon: WordPhonetics }>>();
     for (const item of entries) {
-      if (
-        !item.phon.rhymeKey ||
-        item.phon.normalized.length < 2 ||
-        STOP_WORDS_FOR_INTERNAL.has(item.phon.normalized)
-      ) {
+      if (!item.phon.rhymeKey || item.phon.normalized.length < 2) {
         continue;
       }
       const list = byKey.get(item.phon.rhymeKey) ?? [];
@@ -341,13 +337,20 @@ export function analyzePoem(
       byKey.set(item.phon.rhymeKey, list);
     }
 
-    for (const list of byKey.values()) {
+    for (const [rhymeKey, list] of byKey.entries()) {
       const distinctWords = new Set(list.map((x) => x.phon.normalized));
-      if (distinctWords.size >= 2) {
+      const hasContentWord = list.some(
+        (x) => !WEAK_FUNCTION_WORDS.has(x.phon.normalized),
+      );
+      if (distinctWords.size >= 2 && hasContentWord) {
+        const matchingEndGroup = rhymeKeyToGroup.get(rhymeKey);
         const ig = internalCounter++;
         for (const item of list) {
           if (item.token.endRhymeGroup === undefined) {
             item.token.internalRhymeGroup = ig;
+            if (matchingEndGroup !== undefined) {
+              item.token.internalMatchesEndGroup = matchingEndGroup;
+            }
           }
         }
       }

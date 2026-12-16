@@ -74,6 +74,19 @@ describe('analyzePoem', () => {
     expect(analysis.lines[0].syllables).toBe(0);
     expect(analysis.stats.rhymeScheme).toBe('AA');
   });
+
+  it('highlights internal rhymes like "be" with "agree" and matches their end-rhyme group color', () => {
+    const poem = [
+      'No sound came to answer me',
+      'It must be, now I agree',
+    ].join('\n');
+    const analysis = analyzePoem(poem, lexicon, 'free');
+    const lastLine = analysis.lines[1];
+    const beToken = lastLine.tokens.find((t) => t.normalized === 'be');
+    const agreeToken = lastLine.tokens.find((t) => t.normalized === 'agree');
+    expect(beToken?.internalRhymeGroup).toBeDefined();
+    expect(beToken?.internalMatchesEndGroup).toBe(agreeToken?.endRhymeGroup);
+  });
 });
 
 describe('Exporters', () => {

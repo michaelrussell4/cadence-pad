@@ -55,6 +55,7 @@ export interface TokenSpan {
   endRhymeGroup?: number;
   endRhymeLabel?: string;
   internalRhymeGroup?: number;
+  internalMatchesEndGroup?: number;
   nearRhymeGroup?: number;
   isAlliteration?: boolean;
   isLineEndWord?: boolean;

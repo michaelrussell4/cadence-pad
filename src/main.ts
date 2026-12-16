@@ -165,7 +165,10 @@ function renderBackdropHtml(): string {
               hl.internalRhymes &&
               tok.internalRhymeGroup !== undefined
             ) {
-              const color = internalRhymeColor(tok.internalRhymeGroup);
+              const color =
+                tok.internalMatchesEndGroup !== undefined
+                  ? rhymeColor(tok.internalMatchesEndGroup)
+                  : internalRhymeColor(tok.internalRhymeGroup);
               classes.push('hl-internal');
               style = `background:${color}1f;border-bottom:2px dotted ${color};`;
             }
