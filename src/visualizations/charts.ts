@@ -1,18 +1,28 @@
 import type { PoemAnalysis } from '../types';
 
 export const RHYME_PALETTE = [
-  '#c95d4b', // terracotta
   '#2f7d6e', // deep sage
-  '#456990', // slate indigo
-  '#b57b24', // warm ochre
-  '#8c4a7e', // plum
-  '#2e7a99', // cerulean
-  '#6d7f32', // olive moss
-  '#b34d68', // rosewood
+  '#3b6ea5', // cobalt blue
+  '#c2593f', // terracotta
+  '#9c6b19', // warm ochre
+  '#8b4a8c', // plum
+  '#1f8a99', // teal
+  '#65822a', // olive moss
+  '#b8426f', // berry rose
+  '#5d57b5', // indigo
+  '#b55b26', // burnt sienna
 ];
 
 export function rhymeColor(groupIdx: number): string {
   return RHYME_PALETTE[groupIdx % RHYME_PALETTE.length];
+}
+
+export function internalRhymeColor(groupIdx: number): string {
+  return RHYME_PALETTE[(groupIdx + 4) % RHYME_PALETTE.length];
+}
+
+export function nearRhymeColor(groupIdx: number): string {
+  return RHYME_PALETTE[(groupIdx + 7) % RHYME_PALETTE.length];
 }
 
 /**

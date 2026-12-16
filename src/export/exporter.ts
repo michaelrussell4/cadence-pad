@@ -1,4 +1,3 @@
-import { POETIC_FORMS } from '../data/forms';
 import type { Draft, PoemAnalysis } from '../types';
 
 function slugify(title: string): string {
@@ -22,15 +21,14 @@ export function buildMarkdownExport(
   includeNotes = true,
 ): string {
   const title = draft.title.trim() || 'Untitled';
-  const formName = POETIC_FORMS[draft.form].name;
   const dateStr = new Date().toISOString().slice(0, 10);
 
-  const bodyLines = draft.content
+  const blockquoteBody = draft.content
     .split('\n')
-    .map((line) => (line.trim().length > 0 ? `${line}  ` : ''))
+    .map((line) => (line.trim().length > 0 ? `> ${line}  ` : '>'))
     .join('\n');
 
-  let md = `---\ntitle: "${title.replace(/"/g, '\\"')}"\nform: "${formName}"\ndate: "${dateStr}"\nrhyme_scheme: "${analysis.stats.rhymeScheme}"\nmeter: "${analysis.stats.dominantMeter}"\n---\n\n# ${title}\n\n${bodyLines}\n`;
+  let md = `---\ntitle: "${title.replace(/"/g, '\\"')}"\ndate: "${dateStr}"\nrhyme_scheme: "${analysis.stats.rhymeScheme}"\nmeter: "${analysis.stats.dominantMeter}"\n---\n\n# ${title}\n\n${blockquoteBody}\n`;
 
   if (includeNotes) {
     md += `\n---\n\n*Written in Cadence · ${analysis.stats.words} words · ${analysis.stats.totalSyllables} syllables · Rhyme scheme: \`${analysis.stats.rhymeScheme}\` · Meter: ${analysis.stats.dominantMeter}*\n`;

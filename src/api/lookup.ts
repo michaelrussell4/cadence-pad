@@ -155,6 +155,7 @@ export async function fetchDatamuseEnrichment(
     return {
       nearRhymes: [],
       synonyms: [],
+      antonyms: [],
       soundsLike: [],
       triggers: [],
       adjectives: [],
@@ -166,10 +167,11 @@ export async function fetchDatamuseEnrichment(
   if (cached) return cached;
 
   const q = encodeURIComponent(word);
-  const [nearRhymes, synonyms, soundsLike, triggers, adjectives, nouns] =
+  const [nearRhymes, synonyms, antonyms, soundsLike, triggers, adjectives, nouns] =
     await Promise.all([
       queryDatamuse(`rel_nry=${q}`),
       queryDatamuse(`ml=${q}`),
+      queryDatamuse(`rel_ant=${q}`),
       queryDatamuse(`sl=${q}`),
       queryDatamuse(`rel_trg=${q}`),
       queryDatamuse(`rel_jjb=${q}`),
@@ -179,6 +181,7 @@ export async function fetchDatamuseEnrichment(
   const result: DatamuseEnrichment = {
     nearRhymes: nearRhymes.filter((w) => w !== word),
     synonyms: synonyms.filter((w) => w !== word),
+    antonyms: antonyms.filter((w) => w !== word),
     soundsLike: soundsLike.filter((w) => w !== word),
     triggers: triggers.filter((w) => w !== word),
     adjectives: adjectives.filter((w) => w !== word),

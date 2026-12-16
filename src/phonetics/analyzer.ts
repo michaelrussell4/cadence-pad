@@ -124,6 +124,7 @@ export function analyzePoem(
         endRhymeGroup: null,
         endRhymeLabel: '',
         nearRhymePartner: null,
+        nearRhymeGroup: null,
         tokens: raw ? [{ text: raw, start: 0, end: raw.length, isWord: false }] : [],
       });
       lineEndPhonetics.push(null);
@@ -146,6 +147,7 @@ export function analyzePoem(
         endRhymeGroup: null,
         endRhymeLabel: '',
         nearRhymePartner: null,
+        nearRhymeGroup: null,
         tokens: [{ text: raw, start: 0, end: raw.length, isWord: false }],
       });
       lineEndPhonetics.push(null);
@@ -235,6 +237,7 @@ export function analyzePoem(
       endRhymeGroup: null,
       endRhymeLabel: '',
       nearRhymePartner: null,
+      nearRhymeGroup: null,
       tokens,
     });
     lineEndPhonetics.push(lastEntry?.phon ?? null);
@@ -306,6 +309,8 @@ export function analyzePoem(
         assignedNear.add(j);
         lines[i].nearRhymePartner = j;
         lines[j].nearRhymePartner = i;
+        lines[i].nearRhymeGroup = ng;
+        lines[j].nearRhymeGroup = ng;
 
         const tokA = allWordTokensByLine[i].at(-1)?.token;
         const tokB = allWordTokensByLine[j].at(-1)?.token;

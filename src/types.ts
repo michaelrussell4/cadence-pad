@@ -74,6 +74,7 @@ export interface LineAnalysis {
   endRhymeGroup: number | null;
   endRhymeLabel: string;
   nearRhymePartner: number | null;
+  nearRhymeGroup: number | null;
   tokens: TokenSpan[];
 }
 
@@ -144,6 +145,7 @@ export interface DictionaryResult {
 export interface DatamuseEnrichment {
   nearRhymes: string[];
   synonyms: string[];
+  antonyms: string[];
   soundsLike: string[];
   triggers: string[];
   adjectives: string[];

@@ -93,7 +93,8 @@ describe('Exporters', () => {
 
     const md = buildMarkdownExport(draft, analysis);
     expect(md).toContain('title: "Evening Harbor"');
-    expect(md).toContain('form: "Haiku"');
     expect(md).toContain('# Evening Harbor');
+    expect(md).toContain('> Cold rain on cedar  ');
+    expect(md).toContain('> Darkness turns to gold  ');
   });
 });
