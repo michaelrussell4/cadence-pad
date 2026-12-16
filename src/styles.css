@@ -50,6 +50,32 @@ body {
   color: var(--ink);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  scrollbar-color: var(--border-strong) transparent;
+  scrollbar-width: thin;
+}
+
+/* Custom theme-aware scrollbars (light & dark) */
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--ink-muted);
+  border: 2px solid transparent;
+  background-clip: content-box;
 }
 
 #app {
@@ -514,9 +540,19 @@ body {
 .studio-body {
   padding: 16px;
   overflow-y: auto;
+  overscroll-behavior: contain;
+  flex: 1;
+  min-height: 0;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 12px;
+  scrollbar-color: var(--border-strong) transparent;
+  scrollbar-width: thin;
+}
+
+/* Prevent flex children (like expanded accordions) from squishing instead of scrolling */
+.studio-body > * {
+  flex-shrink: 0;
 }
 
 /* Word Search Box */
@@ -936,4 +972,115 @@ body {
 .hint-micro {
   font-size: 0.72rem;
   color: var(--ink-muted);
+}
+
+/* Mobile & Tablet Responsive Polish */
+@media (max-width: 980px) {
+  .studio-card {
+    position: static;
+    max-height: none;
+  }
+
+  .studio-body {
+    overflow-y: visible;
+  }
+
+  .editor-shell {
+    min-height: 320px;
+    max-height: 58vh;
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --editor-font-size: 1.02rem;
+    --editor-line-height: 1.85;
+  }
+
+  .topbar {
+    padding: 10px 12px;
+    gap: 8px;
+  }
+
+  .topbar-controls {
+    width: 100%;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .btn {
+    padding: 7px 10px;
+    font-size: 0.78rem;
+  }
+
+  .workspace {
+    padding: 10px 10px 24px;
+    gap: 14px;
+  }
+
+  .pad-header {
+    padding: 12px 14px 10px;
+  }
+
+  .poem-title-input {
+    font-size: 1.35rem;
+  }
+
+  .highlight-bar {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+
+  .highlight-bar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .toggle-chip {
+    flex-shrink: 0;
+    padding: 6px 11px;
+  }
+
+  .gutter {
+    min-width: 56px;
+    padding: 14px 6px 14px 8px;
+  }
+
+  .gutter.compact {
+    min-width: 34px;
+  }
+
+  .editor-backdrop,
+  .editor-textarea {
+    padding: 14px 12px;
+  }
+
+  .pad-footer {
+    padding: 10px 12px;
+    gap: 8px;
+  }
+
+  .stat-strip {
+    gap: 8px 12px;
+  }
+
+  .studio-body {
+    padding: 12px;
+  }
+
+  .lookup-input {
+    font-size: 1rem;
+    padding: 10px 12px;
+  }
+
+  .word-chip {
+    padding: 6px 11px;
+    font-size: 0.86rem;
+  }
+
+  .studio-accordion summary {
+    padding: 12px;
+  }
 }
