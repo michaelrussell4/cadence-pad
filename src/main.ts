@@ -721,6 +721,10 @@ function bindSidebarEvents(): void {
   });
 }
 
+const ICON_SUN = `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>`;
+const ICON_MOON = `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`;
+const ICON_WAVE = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15c3-8 6-8 9 0s6 8 9-6"/></svg>`;
+
 function renderApp(): void {
   const app = document.getElementById('app');
   if (!app) return;
@@ -729,18 +733,19 @@ function renderApp(): void {
     <header class="topbar">
       <div class="brand-group">
         <div class="brand">
-          <span class="brand-mark" aria-hidden="true">❧</span>
+          <span class="brand-mark" aria-hidden="true">${ICON_WAVE}</span>
           <span>Cadence</span>
         </div>
+        <span class="brand-sub">Poetry &amp; Lyric Studio</span>
       </div>
 
       <div class="topbar-controls">
         <button type="button" class="btn btn-ghost" id="clear-pad-btn" title="Clear page">Clear</button>
         <button type="button" class="btn" id="copy-annotated-btn" title="Copy with syllable & rhyme annotations">Copy Annotated</button>
-        <button type="button" class="btn" id="export-txt-btn">Export .txt</button>
+        <button type="button" class="btn" id="export-txt-btn">.txt</button>
         <button type="button" class="btn btn-primary" id="export-md-btn">Export .md</button>
-        <button type="button" class="btn btn-ghost" id="theme-toggle-btn" title="Switch theme">
-          ${state.theme === 'paper' ? '☾ Midnight' : '☀ Paper'}
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode" title="${state.theme === 'paper' ? 'Switch to dark mode' : 'Switch to light mode'}">
+          ${state.theme === 'paper' ? ICON_MOON : ICON_SUN}
         </button>
       </div>
     </header>
@@ -929,7 +934,7 @@ function renderApp(): void {
       }
     });
 
-  document.getElementById('theme-toggle-btn')?.addEventListener('click', () => {
+  document.getElementById('theme-toggle')?.addEventListener('click', () => {
     state.theme = state.theme === 'paper' ? 'midnight' : 'paper';
     document.documentElement.setAttribute('data-theme', state.theme);
     localStorage.setItem(STORAGE_THEME_KEY, state.theme);

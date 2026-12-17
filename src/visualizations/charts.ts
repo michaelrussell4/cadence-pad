@@ -1,16 +1,16 @@
 import type { PoemAnalysis } from '../types';
 
 export const RHYME_PALETTE = [
-  '#2f7d6e', // deep sage
-  '#3b6ea5', // cobalt blue
-  '#c2593f', // terracotta
-  '#9c6b19', // warm ochre
-  '#8b4a8c', // plum
-  '#1f8a99', // teal
-  '#65822a', // olive moss
-  '#b8426f', // berry rose
-  '#5d57b5', // indigo
-  '#b55b26', // burnt sienna
+  '#7c3aed', // amethyst violet
+  '#2563eb', // cobalt sapphire
+  '#0d9488', // studio teal
+  '#db2777', // berry rose
+  '#4f46e5', // royal indigo
+  '#d97706', // warm amber
+  '#059669', // emerald
+  '#9333ea', // orchid purple
+  '#0284c7', // cerulean
+  '#e11d48', // crimson
 ];
 
 export function rhymeColor(groupIdx: number): string {

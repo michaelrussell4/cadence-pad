@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Cadence — Poetry &amp; Lyric Studio</title>
+    <title>Cadence — Minimalist Poetry &amp; Lyric Studio</title>
     <meta
       name="description"
-      content="A tactile poetry and lyric writing studio with live rhyme highlighting, syllable & meter scansion, offline 45,000-word phonetic rhymes, and dictionary lookup."
+      content="A minimalist poetry and lyric writing studio with live rhyme highlighting, syllable & meter scansion, offline 45,000-word phonetic rhymes, and dictionary lookup."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -14,7 +14,24 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap"
       rel="stylesheet"
     />
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23b84a39'/%3E%3Cpath d='M8 22c4-8 10-12 16-12-2 6-6 11-14 12z' fill='%23fffdf9'/%3E%3C/svg%3E" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236D28D9'/%3E%3Cpath d='M7 19c3-7 6-7 9 0s6 7 9-6' fill='none' stroke='%23FFFFFF' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
+    />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('cadence.theme.v1');
+          document.documentElement.setAttribute(
+            'data-theme',
+            saved === 'midnight' ? 'midnight' : 'paper'
+          );
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'paper');
+        }
+      })();
+    </script>
   </head>
   <body>
     <div id="app"></div>
